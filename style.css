@@ -1,0 +1,420 @@
+/* Importação de fonte moderna */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap');
+
+/* Reset básico e configurações globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary-color: #2e7d32;     /* Verde folha escuro (Sustentabilidade) */
+    --secondary-color: #81c784;   /* Verde claro suave */
+    --accent-color: #d84315;      /* Terracota para destaques e avisos */
+    --dark-color: #212121;        /* Grafite escuro para textos principais */
+    --light-bg: #f1f8e9;          /* Fundo sutilmente esverdeado e limpo */
+    --white: #ffffff;
+    --transition: all 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+/* Container de alinhamento */
+.interface {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4%;
+}
+
+/* --- TOPO / HEADER --- */
+header {
+    background-color: var(--white);
+    padding: 20px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+header .interface {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 24px;
+    color: var(--dark-color);
+    font-weight: 700;
+}
+
+.logo h1 span {
+    color: var(--primary-color);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    color: var(--dark-color);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    position: relative;
+    transition: var(--transition);
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: var(--primary-color);
+}
+
+/* Efeito de linha sob os links ao passar o mouse */
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: var(--transition);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+/* --- BANNER INICIAL --- */
+.banner {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=1600') no-repeat center center/cover;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    margin-top: 75px; /* Compensa a altura do header fixo */
+    color: var(--white);
+    text-align: center;
+}
+
+.banner .interface {
+    width: 100%;
+}
+
+.banner-txt h2 {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.banner-txt h2 span {
+    color: var(--secondary-color);
+}
+
+.banner-txt p {
+    font-size: 18px;
+    max-width: 700px;
+    margin: 0 auto 30px auto;
+    font-weight: 300;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background-color: #256328;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+}
+
+/* --- ESTILOS COMPARTILHADOS DE SEÇÃO --- */
+.scroll-section {
+    padding: 80px 0 40px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.titulo-secao {
+    font-size: 32px;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.titulo-secao i {
+    margin-right: 10px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #616161;
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+/* --- PÁGINA A: CARDS CRÉDITO VERDE --- */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background-color: var(--white);
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    border-top: 4px solid var(--primary-color);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+}
+
+.card h3 {
+    font-size: 22px;
+    color: var(--dark-color);
+    margin-bottom: 15px;
+}
+
+.destaque-condicoes {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+}
+
+.destaque-condicoes h4 {
+    font-size: 18px;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.destaque-condicoes ul {
+    list-style: none;
+}
+
+.destaque-condicoes ul li {
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 25px;
+}
+
+.destaque-condicoes ul li::before {
+    content: '✔';
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* --- PÁGINA B: COMERCIALIZAÇÃO --- */
+.linhas-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-box {
+    background-color: var(--white);
+    padding: 25px 30px;
+    border-radius: 8px;
+    border-left: 5px solid var(--secondary-color);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.01);
+}
+
+.info-box h4 {
+    font-size: 19px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* --- PÁGINA C: GRID TECNOLOGIA --- */
+.grid-ater {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.ater-item {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.ater-item:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.ater-item h5 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+    transition: var(--transition);
+}
+
+.ater-item:hover h5 {
+    color: var(--white);
+}
+
+/* --- PÁGINA D: GUIA PRÁTICO CAF --- */
+.container-passo-a-passo {
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    margin-top: 20px;
+}
+
+.txt-passo h2 {
+    font-size: 28px;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.txt-passo h3 {
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.alerta-caf {
+    background-color: #fbe9e7;
+    border-left: 5px solid var(--accent-color);
+    padding: 20px;
+    border-radius: 4px;
+    margin-top: 25px;
+    color: #c62828;
+}
+
+.alerta-caf i {
+    margin-right: 8px;
+}
+
+/* --- RODAPÉ --- */
+footer {
+    background-color: #1b5e20;
+    color: var(--white);
+    padding: 50px 0 20px 0;
+    margin-top: 80px;
+}
+
+.footer-links h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 10px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links ul li {
+    margin-bottom: 15px;
+}
+
+.footer-links ul li a {
+    color: #e8f5e9;
+    text-decoration: none;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-links ul li a:hover {
+    color: var(--secondary-color);
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 14px;
+    color: #c8e6c9;
+}
+
+/* --- RESPONSIVIDADE (MEDIA QUERIES) --- */
+@media (max-width: 992px) {
+    .grid-ater {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav ul {
+        position: absolute;
+        top: 75px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 75px);
+        background-color: var(--white);
+        flex-direction: column;
+        align-items: center;
+        padding-top: 50px;
+        gap: 40px;
+        transition: var(--transition);
+        box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+    }
+
+    nav ul.active {
+        left: 0;
+    }
+
+    .banner-txt h2 {
+        font-size: 32px;
+    }
+
+    .banner-txt p {
+        font-size: 16px;
+    }
+
+    .cards-container, .grid-ater {
+        grid-template-columns: 1fr;
+    }
+}
